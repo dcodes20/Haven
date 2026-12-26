@@ -219,7 +219,7 @@ dialog.viewer::backdrop { background: rgba(8, 10, 7, .8); }
 .blank { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 480px; margin: 0 auto; padding-top: 6px; }
 .blank[hidden], .grid[hidden] { display: none; }
 .blank .art { position: relative; width: 100%; max-width: 420px; aspect-ratio: 354 / 236; container-type: inline-size; }
-.blank .art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.blank .art img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .float { animation: bob 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .float.b { animation-delay: -1.7s; } .float.c { animation-delay: -3.1s; }
 @keyframes bob { 50% { transform: translateY(-4px) rotate(1.5deg); } }

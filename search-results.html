@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<title>Haven Search Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0,1&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="search-results.css">
+<link rel="stylesheet" href="effects.css">
+
+<div class="page">
+  <header class="top">
+    <form class="bar" id="form" role="search" autocomplete="off" novalidate>
+      <div class="field">
+        <button class="mag" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+        <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search by name, date, or album" aria-label="Search by name, date, or album" spellcheck="false">
+        <button class="clr" type="button" id="clr" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <a class="cancel" id="cancel" href="library-all.html">Cancel</a>
+    </form>
+  </header>
+
+  <main class="body">
+    <p class="hint" id="hint" hidden>Start typing to search your memories.</p>
+    <section class="results" id="results" aria-live="polite" aria-label="Search results"><div class="rgrid" id="rgrid" role="list"></div><div class="empty" id="empty" hidden><b>Nothing found</b><span>Try a name, a month or an album.</span></div></section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="effects.js"></script>
+<script src="search-results.js"></script>

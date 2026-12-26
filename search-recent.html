@@ -1,0 +1,29 @@
+<meta charset="utf-8">
+<title>Haven Search</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0,1&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="search-recent.css">
+<link rel="stylesheet" href="effects.css">
+
+<div class="page">
+  <header class="top">
+    <form class="bar" id="form" role="search" autocomplete="off" novalidate>
+      <label class="field" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" name="q" type="search" enterkeyhint="search" placeholder="Search by name, date, or album" aria-label="Search by name, date, or album" spellcheck="false">
+      </label>
+      <a class="cancel" id="cancel" href="library-all.html">Cancel</a>
+    </form>
+  </header>
+
+  <main class="body">
+    <section class="recent" id="recent" aria-labelledby="recentT">
+      <h2 id="recentT">Recent</h2>
+      <ul class="rows" id="rows"></ul>
+      <p class="none" id="none" hidden>No recent searches yet.</p>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="effects.js"></script>
+<script src="search-recent.js"></script>

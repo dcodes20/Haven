@@ -83,12 +83,11 @@
   });
 
   /* Search */
-  var row = $('#searchRow'), q = $('#q'), sb = $('#searchBtn');
+  var row = $('#searchRow'), q = $('#q');
   function openSearch(on) {
-    row.classList.toggle('on', on); sb.setAttribute('aria-expanded', String(on));
+    row.classList.toggle('on', on);
     if (on) setTimeout(function () { q.focus(); }, 120); else { q.value = ''; query = ''; render(); }
   }
-  sb.addEventListener('click', function () { openSearch(!row.classList.contains('on')); });
   $('#qx').addEventListener('click', function () { openSearch(false); });
   q.addEventListener('input', function () { query = q.value; render(); });
 

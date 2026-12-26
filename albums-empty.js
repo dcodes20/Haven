@@ -39,7 +39,9 @@
       else { var cv = document.createElement('span'); cv.className = 'cv t' + a.tone; cv.textContent = a.name.charAt(0).toUpperCase(); card.appendChild(cv); }
       var meta = document.createElement('span'); meta.className = 'al-meta'; var b = document.createElement('b'); b.textContent = a.name; var s = document.createElement('span'); s.textContent = plural(a.count);
       meta.appendChild(b); meta.appendChild(s); card.appendChild(meta);
-      card.addEventListener('click', function () { toast('Opening an album is a separate screen.'); });
+      card.addEventListener('click', function () {
+        window.location.href = a.count === 0 ? './album-detail-empty.html' : './album-detail-filled.html';
+      });
       var more = document.createElement('button'); more.type = 'button'; more.className = 'al-more'; more.setAttribute('aria-label', 'Options for ' + a.name); more.setAttribute('aria-haspopup', 'menu'); more.setAttribute('aria-expanded', 'false'); more.innerHTML = dots;
       more.addEventListener('click', function (e) { e.stopPropagation(); openMenu(li, more, a); });
       li.appendChild(card); li.appendChild(more); grid.appendChild(li);

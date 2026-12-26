@@ -26,8 +26,6 @@
       toast(names[t] + ' is a separate screen.');
     });
   });
-  $('#back').addEventListener('click', function () { toast('The albums list is a separate screen.'); });
-
   /* The library this album can draw from, and what is in the album */
   var library = [
     { id: 1, name: 'One more sunset', src: 'assets/lib-sunset.webp' },
