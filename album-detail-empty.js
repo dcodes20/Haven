@@ -23,6 +23,7 @@
     b.addEventListener('click', function () {
       var t = b.dataset.tab;
       if (t === 'album') { toast('The albums list is a separate screen.'); return; }
+      if (t === 'profile') { window.location.href = 'settings.html'; return; }
       toast(names[t] + ' is a separate screen.');
     });
   });

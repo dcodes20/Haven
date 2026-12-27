@@ -1,0 +1,54 @@
+<meta charset="utf-8">
+<title>Haven Storage</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0,1&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="storage.css">
+<link rel="stylesheet" href="effects.css">
+
+<div class="page">
+  <header class="top">
+    <a class="back" id="back" href="settings.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+    <h1>Storage</h1><span class="sp"></span>
+  </header>
+  <main class="body">
+    <section class="cap" aria-label="Storage used">
+      <div class="track" id="track" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Storage used"><i id="fill"></i></div>
+      <p class="use"><b id="used">Loading</b><span>of 15 GB used</span></p>
+    </section>
+    <section class="cats" aria-labelledby="hc">
+      <h2 id="hc">What&rsquo;s using space</h2>
+      <a class="cat" href="library-all.html" data-kind="Photos"><span>Photos</span><b id="photos">Loading</b></a>
+      <hr>
+      <a class="cat" href="library-all.html" data-kind="Videos"><span>Videos</span><b id="videos">Loading</b></a>
+      <p class="msg" id="msg">You have plenty of space</p>
+    </section>
+    <div class="actions">
+      <button class="primary" type="button" data-sheet="sManage">Manage storage</button>
+      <button class="outline" type="button" data-sheet="sUp">Upgrade</button>
+    </div>
+  </main>
+</div>
+
+<dialog class="sheet" id="sManage" aria-labelledby="tM">
+  <div class="f">
+    <h3 id="tM">Free up space</h3>
+    <button class="opt" type="button" id="clear"><span><b>Clear cache</b><small>Temporary previews on this device. Your memories stay.</small></span><em id="cacheSz">38 MB</em></button>
+    <a class="opt" href="library-all.html"><span><b>Review your library</b><small>Look through photos and videos and remove what you don&rsquo;t need.</small></span><em>Open</em></a>
+    <div class="acts"><button type="button" class="solid" data-close>Done</button></div>
+  </div>
+</dialog>
+<dialog class="sheet" id="sUp" aria-labelledby="tU">
+  <form method="dialog" class="f" id="fUp">
+    <h3 id="tU">Upgrade storage</h3>
+    <div class="plans" role="radiogroup" aria-label="Plan">
+      <label class="plan"><input type="radio" name="p" value="15" checked><span><b>15 GB</b><small>Current plan &middot; Free</small></span></label>
+      <label class="plan"><input type="radio" name="p" value="100"><span><b>100 GB</b><small>Room for years of memories</small></span></label>
+      <label class="plan"><input type="radio" name="p" value="1000"><span><b>1 TB</b><small>For the whole family archive</small></span></label>
+    </div>
+    <div class="acts"><button type="button" class="ghost" data-close>Not now</button><button type="submit" class="solid" id="cont">Continue</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="effects.js"></script>
+<script src="media-store.js"></script>
+<script src="storage.js"></script>

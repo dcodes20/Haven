@@ -28,10 +28,11 @@
       if (b.tagName === 'A') return;
       var t = b.dataset.tab;
       if (t === 'home') { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+      if (t === 'profile') { window.location.href = 'settings.html'; return; }
       toast(names[t] + ' is a separate screen.');
     });
   });
-  $('#avatar').addEventListener('click', function () { toast('Account settings are on the Profile screen.'); });
+  $('#avatar').addEventListener('click', function () { window.location.href = 'settings.html'; });
   $('#seeAll').addEventListener('click', function () { toast(items.length ? 'The full library is a separate screen.' : 'Nothing to see yet. Add your first memory.'); });
 
   /* On this day: step through earlier years */
@@ -42,10 +43,6 @@
     $('#year').setAttribute('aria-label', 'Change year, now ' + y);
     $('#emptyDay').textContent = 'No memories from this day' + (y === 2026 ? '' : ' in ' + y) + ' yet';
   });
-
-  /* Storage details */
-  var store = $('#store');
-  store.addEventListener('click', function () { store.setAttribute('aria-expanded', String(store.getAttribute('aria-expanded') !== 'true')); });
 
   /* Recent memories and adding more */
   var items = [], bytes = 0, TOTAL_GB = 10;
@@ -71,10 +68,10 @@
     $('#empty').hidden = items.length > 0;
   }
   function formatUsed(b) {
-    if (!b) return '0 GB of ' + TOTAL_GB + ' GB used';
-    var mb = b / 1048576;
-    if (mb < 1) return Math.max(1, Math.round(b / 1024)) + ' KB of ' + TOTAL_GB + ' GB used';
-    return (mb < 1000 ? (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' MB' : (mb / 1024).toFixed(1) + ' GB') + ' of ' + TOTAL_GB + ' GB used';
+    if (!b) return '0 KB of ' + TOTAL_GB + ' GB used';
+    var units = ['B', 'KB', 'MB', 'GB', 'TB'], value = b, unit = 0;
+    while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+    return value.toFixed(unit > 0 && value < 10 ? 1 : 0) + ' ' + units[unit] + ' of ' + TOTAL_GB + ' GB used';
   }
   function sync() {
     var n = items.length, st = $('#status');

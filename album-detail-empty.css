@@ -286,10 +286,7 @@ dialog.sheet[open] { animation: sheetIn .3s cubic-bezier(.2, .8, .3, 1); }
   .sheet form { padding: 26px; }
 }
 
-/* Album detail: no bottom tabs, back arrow + centred title + options */
-:root { --tabs: 0px; }
-.tabs { display: none; }
-.main { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+/* Album detail: back arrow + centred title + options */
 .top-in { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 8px; }
 .back { margin-left: -10px; }
 .title { text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

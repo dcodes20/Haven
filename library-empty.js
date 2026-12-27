@@ -204,6 +204,7 @@
       if (b.tagName === 'A') return;
       var t = b.dataset.tab;
       if (t === 'library') { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
+      if (t === 'profile') { window.location.href = 'settings.html'; return; }
       toast(names[t] + ' is a separate screen.');
     });
   });

@@ -44,6 +44,8 @@
         if (!record) throw new Error('The saved memory could not be found.');
         var media = HavenMediaStore.mediaItem(record);
         var it = {
+          id: record.id,
+          storageRecord: record,
           name: media.name,
           src: media.url,
           video: media.video ? media.url : null,
@@ -275,11 +277,12 @@
   function openMenu(on) { menu.classList.toggle('on', on); mb.setAttribute('aria-expanded', String(on)); }
   mb.addEventListener('click', function (e) { e.stopPropagation(); openMenu(!menu.classList.contains('on')); });
   document.addEventListener('click', function (e) { if (!menu.contains(e.target)) openMenu(false); });
-  $('#close').addEventListener('click', function () {
+  function returnToOrigin() {
     var from = params.get('from');
     if (from) { window.location.href = from + '.html'; return; }
     if (history.length > 1) history.back(); else window.location.href = 'library-all.html';
-  });
+  }
+  $('#close').addEventListener('click', returnToOrigin);
 
   $('#mFav').addEventListener('click', function () {
     openMenu(false); var it = items[idx]; it.fav = !it.fav; show(0);
@@ -337,14 +340,26 @@
   [['vShare', 'aShare'], ['vDl', 'aDl'], ['vAlb', 'aAlb'], ['vDel', 'aDel']].forEach(function (m) { $('#' + m[0]).addEventListener('click', function () { openMenu(false); $('#' + m[1]).click(); }); });
   $('#aAlb').addEventListener('click', function () { buildAlbums(); open($('#albSheet')); });
   $('#aDel').addEventListener('click', function () { open($('#delSheet')); });
+  function advanceAfterDelete(at, it) {
+    items.splice(at, 1);
+    if (idx >= items.length) idx = items.length - 1;
+    if (!items.length) { returnToOrigin(); return; }
+    show(1);
+    toast('Memory deleted', function () {
+      var restore = it.storageRecord ? HavenMediaStore.restore([it.storageRecord]) : Promise.resolve();
+      restore.then(function () {
+        items.splice(at, 0, it); idx = at; show(0);
+      }).catch(function (error) { toast('Could not restore your media: ' + error.message); });
+    });
+  }
   $('#delGo').addEventListener('click', function () {
     close($('#delSheet')); stopShow();
-    var at = idx, it = items.splice(idx, 1)[0];
-    if (idx >= items.length) idx = items.length - 1;
-    if (!items.length) { $('#gone').hidden = false; $('#count').textContent = '0 of 0'; } else show(1);
-    toast('Memory deleted', function () { items.splice(at, 0, it); idx = at; $('#gone').hidden = true; show(0); });
+    var at = idx, it = items[idx];
+    var remove = it.storageRecord ? HavenMediaStore.remove([it.id]) : Promise.resolve();
+    remove.then(function () { advanceAfterDelete(at, it); })
+      .catch(function (error) { toast('Could not delete your media: ' + error.message); });
   });
-  $('#goneBack').addEventListener('click', function () { toast('The library is a separate screen.'); });
+  $('#goneBack').addEventListener('click', returnToOrigin);
 
   /* Keyboard */
   document.addEventListener('keydown', function (e) {

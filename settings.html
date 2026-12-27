@@ -1,0 +1,78 @@
+<meta charset="utf-8">
+<title>Haven Settings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="effects.css">
+
+<div class="page">
+  <section class="hero">
+    <svg class="wave" viewBox="0 0 402 120" preserveAspectRatio="none" aria-hidden="true"><path id="wavePath" d="M0 40C60 -4 120 -10 190 12S330 48 402 22V120H0Z"/></svg>
+    <header class="bar">
+      <a class="back" id="back" href="home-filled.html" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a>
+      <h1>Settings</h1>
+      <span class="sp"></span>
+    </header>
+    <div class="me">
+      <img class="pic" id="pic" src="assets/lib-sunset.webp" alt="Tess" width="80" height="80">
+      <p class="nm" id="nm">Tess</p>
+      <p class="em" id="em">tess@gmail.com</p>
+      <button class="edit" type="button" data-sheet="sEdit">Edit profile</button>
+    </div>
+  </section>
+
+  <main class="sections">
+    <section aria-labelledby="h1"><h2 id="h1">Data &amp; Storage</h2>
+      <ul>
+        <li><button class="row" type="button" id="theme" role="switch" aria-checked="false"><span>Theme</span><svg id="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button></li>
+        <li><div class="row static"><span>Storage</span><span class="use"><b id="usedAmount">0 KB</b><small>of 15 GB used</small></span></div></li>
+        <li><a class="row" href="storage.html"><span>Manage storage</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="h2"><h2 id="h2">Account</h2>
+      <ul>
+        <li><button class="row" type="button" data-sheet="sEdit"><span>Edit Profile</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>
+        <li><button class="row" type="button" data-sheet="sPass"><span>Change password</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>
+      </ul>
+    </section>
+    <section aria-labelledby="h3"><h2 id="h3">Support</h2>
+      <ul>
+        <li><button class="row" type="button" data-soon="Help &amp; Feedback"><span>Help &amp; Feedback</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>
+        <li><button class="row" type="button" data-soon="Privacy Policy"><span>Privacy Policy</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>
+        <li><button class="row" type="button" data-soon="Terms of Service"><span>Terms of Service</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></li>
+      </ul>
+    </section>
+    <button class="logout" type="button" data-sheet="sOut">Log out</button>
+  </main>
+</div>
+
+<dialog class="sheet" id="sEdit" aria-labelledby="tEdit">
+  <form method="dialog" class="f" id="fEdit" novalidate>
+    <h3 id="tEdit">Edit profile</h3>
+    <label>Name<input id="inName" autocomplete="name" maxlength="30"></label>
+    <label>Email<input id="inMail" type="email" autocomplete="email"></label>
+    <p class="err" id="eEdit" role="alert"></p>
+    <div class="acts"><button type="button" class="ghost" data-close>Cancel</button><button type="submit" class="solid">Save</button></div>
+  </form>
+</dialog>
+<dialog class="sheet" id="sPass" aria-labelledby="tPass">
+  <form method="dialog" class="f" id="fPass" novalidate>
+    <h3 id="tPass">Change password</h3>
+    <label>Current password<input id="p0" type="password" autocomplete="current-password"></label>
+    <label>New password<input id="p1" type="password" autocomplete="new-password"></label>
+    <label>Confirm new password<input id="p2" type="password" autocomplete="new-password"></label>
+    <p class="err" id="ePass" role="alert"></p>
+    <div class="acts"><button type="button" class="ghost" data-close>Cancel</button><button type="submit" class="solid">Update</button></div>
+  </form>
+</dialog>
+<dialog class="sheet" id="sOut" aria-labelledby="tOut">
+  <div class="f">
+    <h3 id="tOut">Log out of Haven?</h3>
+    <p class="note">Your memories stay safe. You can log back in anytime.</p>
+    <div class="acts"><button type="button" class="ghost" data-close>Stay</button><a class="solid" href="log-in.html">Log out</a></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="effects.js"></script>
+<script src="media-store.js"></script>
+<script src="settings.js"></script>

@@ -16,6 +16,14 @@
   var displayName = window.localStorage.getItem('haven.displayName');
   if (displayName) $('#who').textContent = displayName;
   var clock = function (d) { return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  function formatLastUpload(timestamp) {
+    var uploadedAt = new Date(timestamp), today = new Date();
+    var isToday = uploadedAt.getFullYear() === today.getFullYear() && uploadedAt.getMonth() === today.getMonth() && uploadedAt.getDate() === today.getDate();
+    var yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    var isYesterday = uploadedAt.getFullYear() === yesterday.getFullYear() && uploadedAt.getMonth() === yesterday.getMonth() && uploadedAt.getDate() === yesterday.getDate();
+    var day = isToday ? 'today' : isYesterday ? 'yesterday' : uploadedAt.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    return 'Last upload ' + day + ' at ' + clock(uploadedAt);
+  }
 
   /* Tabs */
   var names = { library: 'Library', album: 'Album', profile: 'Profile' };
@@ -25,10 +33,11 @@
       var t = b.dataset.tab;
       if (t === 'home') { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); return; }
       if (t === 'library' && b.closest('.tabs')) { window.location.href = 'library-all.html'; return; }
+      if (t === 'profile') { window.location.href = 'settings.html'; return; }
       toast(names[t] + ' is a separate screen.');
     });
   });
-  $('#avatar').addEventListener('click', function () { toast('Account settings are on the Profile screen.'); });
+  $('#avatar').addEventListener('click', function () { window.location.href = 'settings.html'; });
   $('#seeAll').addEventListener('click', function () { toast('The full library is a separate screen.'); });
 
   /* On this day: step back through the years */
@@ -62,8 +71,8 @@
     { name: 'One more sunset', url: 'assets/Image_fx (32).jpg', video: true, dur: '0:18' }
   ];
   var items = demoItems.slice();
-  var BASE_TOTAL = 128, BASE_BYTES = 2.4 * 1073741824, BASE_TODAY = 3, TOTAL = 10 * 1073741824;
-  var total = BASE_TOTAL, bytes = BASE_BYTES, todayN = BASE_TODAY;
+  var BASE_TODAY = 3, TOTAL = 10 * 1073741824;
+  var total = 0, bytes = 0, todayN = BASE_TODAY;
   var tilesEl = $('#tiles'), pick = $('#pick');
   var check = '<span class="saved" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>';
   var playI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="12" height="12"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
@@ -83,21 +92,30 @@
     $('#today').textContent = 'Today  \u00b7  ' + todayN + (todayN === 1 ? ' memory' : ' memories');
   }
   function fmtBytes(b) {
-    var g = b / 1073741824; return (g >= 1 ? g.toFixed(1) + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB');
+    if (!b) return '0 KB';
+    var units = ['B', 'KB', 'MB', 'GB', 'TB'], value = b, unit = 0;
+    while (value >= 1024 && unit < units.length - 1) { value /= 1024; unit++; }
+    return value.toFixed(unit > 0 && value < 10 ? 1 : 0) + ' ' + units[unit];
   }
   function syncStorage() {
     $('#used').textContent = fmtBytes(bytes) + ' of 10 GB used';
     var pct = Math.min(100, bytes / TOTAL * 100);
     $('#capFill').style.width = pct + '%'; $('#cap').setAttribute('aria-valuenow', Math.round(pct));
   }
+  function syncCount() {
+    $('#emptyCount').hidden = total > 0;
+    $('#savedCount').hidden = total === 0;
+    $('#countLabel').textContent = total === 1 ? 'memory is safe' : 'memories are safe';
+  }
   function refreshMedia() {
     return HavenMediaStore.list().then(function (records) {
       var uploaded = records.map(HavenMediaStore.mediaItem);
       items = uploaded.concat(demoItems);
-      total = BASE_TOTAL + records.length;
-      bytes = BASE_BYTES + records.reduce(function (sum, record) { return sum + record.size; }, 0);
+      total = records.length;
+      bytes = records.reduce(function (sum, record) { return sum + record.size; }, 0);
       todayN = BASE_TODAY + records.filter(HavenMediaStore.isToday).length;
-      render(false); syncStorage();
+      render(false); syncStorage(); syncCount();
+      $('#lastUpload').textContent = records.length ? formatLastUpload(records[0].createdAt) : 'No upload yet';
       return records;
     });
   }
@@ -120,19 +138,14 @@
     var files = Array.prototype.slice.call(pick.files || []).filter(function (f) { return /^(image|video)\//.test(f.type); });
     if (!files.length) return;
     var before = total;
-    HavenMediaStore.add(files).then(function (records) {
-      return refreshMedia().then(function () { return records; });
-    }).then(function (records) {
+    HavenMediaStore.add(files).then(function () {
+      return refreshMedia();
+    }).then(function () {
       render(true); syncStorage(); countTo($('#count'), before, total);
-      $('#last').textContent = clock(new Date(records[records.length - 1].createdAt));
       toast(files.length + (files.length === 1 ? ' memory' : ' memories') + ' safe in Haven.');
       if (window.HavenFX) HavenFX.confetti(innerWidth / 2, innerHeight * .5, 60);
     }).catch(function (error) { reportMediaError('save your media', error); });
   });
-
-  /* Storage details */
-  var store = $('#store');
-  store.addEventListener('click', function () { store.setAttribute('aria-expanded', String(store.getAttribute('aria-expanded') !== 'true')); });
 
   /* Viewer */
   var dlg = $('#viewer'), media = $('#viewerMedia');
